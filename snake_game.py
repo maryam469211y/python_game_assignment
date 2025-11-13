@@ -5,7 +5,7 @@ import random
 
 # --- Snake Game ---
 
-score = 0
+
 WIDTH = 400
 HEIGHT = 400
 SIZE = 20
@@ -18,6 +18,7 @@ canvas.pack()
 snake = [(100, 100), (80, 100), (60, 100)]
 snake_dir = "Right"
 food = None
+score = 0
 running = True
 
 def create_food():
@@ -64,7 +65,19 @@ def change_dir(event):
     if event.keysym in keys:
         snake_dir = event.keysym
 
+def restart_game(event=None):
+    global snake, snake_dir, food, score, running
+    canvas.delete("all")
+    snake = [(100, 100), (80, 100), (60, 100)]
+    snake_dir = "Right"
+    score = 0
+    running = True
+    root.title("Snake Game | Score: 0")
+    create_food()
+    move_snake()
+
 canvas.bind_all("<Key>", change_dir)
+root.bind("r", restart_game)  # Press 'R' to restart
 create_food()
 move_snake()
 root.mainloop()
