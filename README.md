@@ -1,4 +1,4 @@
-#  Snake Game
+#  Simple Snake Game
 
 A basic Snake game built in Python using Tkinter.
 
@@ -9,5 +9,5 @@ A basic Snake game built in Python using Tkinter.
 - GUI improvements
 
 ## Run the Game
-```bash
+
 python snake_game.py
