@@ -1,7 +1,9 @@
 import tkinter as tk
 import random
 
-# --- Basic Snake Game ---
+
+score = 0
+# --- Snake Game ---
 
 WIDTH = 400
 HEIGHT = 400
@@ -44,6 +46,11 @@ def move_snake():
     canvas.create_rectangle(x, y, x + SIZE, y + SIZE, fill="green")
 
     if new_head == food:
+          
+        # after adding branch 
+        score += 1
+        root.title(f" snake Game | Score: {score}")
+        
         canvas.delete("food")
         create_food()
     else:
