@@ -20,6 +20,7 @@ snake_dir = "Right"
 food = None
 score = 0
 running = True
+score_text = None  # will store the on-screen score
 
 def create_food():
     global food
@@ -41,7 +42,8 @@ def move_snake():
     new_head = (x, y)
     if x < 0 or y < 0 or x >= WIDTH or y >= HEIGHT or new_head in snake:
         running = False
-        canvas.create_text(WIDTH/2, HEIGHT/2, text="Game Over", fill="white", font=("Arial", 24))
+        canvas.create_text(WIDTH/2, HEIGHT/2-20, text="Game Over", fill="red", font=("Arial", 24))
+        canvas.create_text(WIDTH/2, HEIGHT/2+20, text="Press 'R' to Restart", fill="white", font=("Arial", 16))
         return
 
     snake.insert(0, new_head)
@@ -49,6 +51,7 @@ def move_snake():
 
     if new_head == food:
         score += 1
+        update_score()
         root.title(f" snake Game | Score: {score}")
         
         canvas.delete("food")
@@ -59,11 +62,19 @@ def move_snake():
 
     root.after(100, move_snake)
 
+
 def change_dir(event):
     global snake_dir
     keys = {"Up", "Down", "Left", "Right"}
     if event.keysym in keys:
         snake_dir = event.keysym
+
+def update_score():
+    global score_text
+    if score_text:
+        canvas.delete(score_text)  # remove old score
+    score_text = canvas.create_text(10, 10, text=f"Score: {score}", fill="white", font=("Arial", 14), anchor="nw")
+
 
 def restart_game(event=None):
     global snake, snake_dir, food, score, running
@@ -71,6 +82,7 @@ def restart_game(event=None):
     snake = [(100, 100), (80, 100), (60, 100)]
     snake_dir = "Right"
     score = 0
+    update_score()
     running = True
     root.title("Snake Game | Score: 0")
     create_food()
