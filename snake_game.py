@@ -2,16 +2,17 @@ import tkinter as tk
 import random
 
 
-score = 0
+
 # --- Snake Game ---
 
+score = 0
 WIDTH = 400
 HEIGHT = 400
 SIZE = 20
 
 root = tk.Tk()
 root.title("Snake Game")
-canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="black")
+canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="#222222")
 canvas.pack()
 
 snake = [(100, 100), (80, 100), (60, 100)]
@@ -24,10 +25,10 @@ def create_food():
     x = random.randint(0, (WIDTH - SIZE) // SIZE) * SIZE
     y = random.randint(0, (HEIGHT - SIZE) // SIZE) * SIZE
     food = (x, y)
-    canvas.create_rectangle(x, y, x + SIZE, y + SIZE, fill="red", tags="food")
+    canvas.create_rectangle(x, y, x + SIZE, y + SIZE, fill="#00FF00", tags="food")
 
 def move_snake():
-    global running, snake, food
+    global running, snake, food ,score
     if not running: return
 
     x, y = snake[0]
@@ -46,8 +47,6 @@ def move_snake():
     canvas.create_rectangle(x, y, x + SIZE, y + SIZE, fill="green")
 
     if new_head == food:
-          
-        # after adding branch 
         score += 1
         root.title(f" snake Game | Score: {score}")
         
