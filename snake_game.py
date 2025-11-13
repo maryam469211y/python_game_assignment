@@ -1,0 +1,64 @@
+import tkinter as tk
+import random
+
+# --- Basic Snake Game ---
+
+WIDTH = 400
+HEIGHT = 400
+SIZE = 20
+
+root = tk.Tk()
+root.title("Snake Game")
+canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg="black")
+canvas.pack()
+
+snake = [(100, 100), (80, 100), (60, 100)]
+snake_dir = "Right"
+food = None
+running = True
+
+def create_food():
+    global food
+    x = random.randint(0, (WIDTH - SIZE) // SIZE) * SIZE
+    y = random.randint(0, (HEIGHT - SIZE) // SIZE) * SIZE
+    food = (x, y)
+    canvas.create_rectangle(x, y, x + SIZE, y + SIZE, fill="red", tags="food")
+
+def move_snake():
+    global running, snake, food
+    if not running: return
+
+    x, y = snake[0]
+    if snake_dir == "Up": y -= SIZE
+    elif snake_dir == "Down": y += SIZE
+    elif snake_dir == "Left": x -= SIZE
+    elif snake_dir == "Right": x += SIZE
+
+    new_head = (x, y)
+    if x < 0 or y < 0 or x >= WIDTH or y >= HEIGHT or new_head in snake:
+        running = False
+        canvas.create_text(WIDTH/2, HEIGHT/2, text="Game Over", fill="white", font=("Arial", 24))
+        return
+
+    snake.insert(0, new_head)
+    canvas.create_rectangle(x, y, x + SIZE, y + SIZE, fill="green")
+
+    if new_head == food:
+        canvas.delete("food")
+        create_food()
+    else:
+        tail = snake.pop()
+        canvas.create_rectangle(tail[0], tail[1], tail[0]+SIZE, tail[1]+SIZE, fill="black", outline="black")
+
+    root.after(100, move_snake)
+
+def change_dir(event):
+    global snake_dir
+    keys = {"Up", "Down", "Left", "Right"}
+    if event.keysym in keys:
+        snake_dir = event.keysym
+
+canvas.bind_all("<Key>", change_dir)
+create_food()
+move_snake()
+root.mainloop()
